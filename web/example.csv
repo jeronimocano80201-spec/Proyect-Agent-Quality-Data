@@ -1,0 +1,15 @@
+# Archivo CSV de ejemplo para testing
+
+ID,Nombre,Email,Teléfono,Fecha de Registro,País
+1,Juan Pérez,juan.perez@example.com,+34-912-345-678,2024-01-15,España
+2,María García,maria.garcia@example.com,+34-913-456-789,2024-02-20,España
+3,Carlos López,,+34-914-567-890,2024-03-10,España
+4,Ana Martínez,ana.martinez@email.com,+34-915-678-901,2024-01-25,España
+5,Pedro Sánchez,pedro.sanchez@example.com,,2024-04-05,España
+6,Laura Fernández,laura.fernandez@example.com,+34-916-789-012,2024-02-14,España
+7,Juan Pérez,juan.perez@example.com,+34-912-345-678,2024-01-15,España
+8,Luis Ramírez,luis.ramirez@wrongemail,+34-917-890-123,2024-03-03,España
+9,Carmen López,carmen.lopez@example.com,+34-918-901-234,2024-04-08,España
+10,Roberto García,roberto@example.com,+34-919-012-345,2024-06-01,España
+11,Sofia Gonzalez,sofia.gonzalez@example.com,,2024-06-15,España
+12,Francisco Díaz,fddiaz@example.com,+34-920-123-456,2024-07-02,España

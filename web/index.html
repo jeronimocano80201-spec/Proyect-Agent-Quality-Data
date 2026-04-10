@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Quality Inspector</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-logo">📊</div>
+            <div class="header-content">
+                <h1>Data Quality Inspector</h1>
+                <p>Analiza la calidad de tus archivos CSV con precisión</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Error Message -->
+        <div id="errorMessage" class="message message-error hidden">
+            <p><strong>✗ Error:</strong> <span id="errorText"></span></p>
+        </div>
+
+        <!-- Success Message -->
+        <div id="successMessage" class="message message-success hidden">
+            <p id="successText"></p>
+        </div>
+
+        <!-- File Upload Section -->
+        <section style="margin-bottom: 2rem;">
+            <div id="dropZone" class="drop-zone card">
+                <div class="drop-zone-icon">📁</div>
+                <h2 class="drop-zone">Carga tu archivo CSV</h2>
+                <p>Arrastra y suelta tu archivo aquí o haz clic para seleccionar</p>
+                <p class="hint">Formato: .CSV | Tamaño máximo: 10 MB</p>
+                <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                    Seleccionar archivo
+                </button>
+                <input type="file" id="fileInput" accept=".csv" class="hidden">
+            </div>
+
+            <!-- Info Cards -->
+            <div class="info-cards">
+                <div class="info-card">
+                    <p><span class="label">✓ CSV</span><br>Compatible con Excel</p>
+                </div>
+                <div class="info-card">
+                    <p><span class="label">⚡ Rápido</span><br>Análisis instantáneo</p>
+                </div>
+                <div class="info-card">
+                    <p><span class="label">🔒 Privado</span><br>Sin datos en servidor</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- File Info Section -->
+        <section id="fileInfoSection" class="card hidden" style="margin-bottom: 2rem; padding: 1.5rem;">
+            <h2>📋 Información del Archivo</h2>
+            <div class="file-info-grid" style="margin-top: 1rem;">
+                <div class="file-info-item">
+                    <div class="label">Archivo</div>
+                    <div class="value" id="fileName"></div>
+                </div>
+                <div class="file-info-item">
+                    <div class="label">Tamaño</div>
+                    <div class="value" id="fileSize"></div>
+                </div>
+                <div class="file-info-item">
+                    <div class="label">Filas</div>
+                    <div class="value" id="rowCount"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Section -->
+        <section id="previewSection" class="card hidden" style="margin-bottom: 2rem; overflow: hidden;">
+            <div style="padding: 1.5rem; border-bottom: 1px solid #e5e7eb;">
+                <h2>👁️ Vista Previa de Datos</h2>
+                <p style="font-size: 0.875rem; color: #4b5563; margin-top: 0.25rem;">
+                    Mostrando <span id="previewRows">0</span> de <span id="totalRows">0</span> filas
+                </p>
+            </div>
+            <div style="overflow-x: auto;">
+                <table id="previewTable">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div style="padding: 1rem 1.5rem; background-color: #f9fafb; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center;">
+                <div style="font-size: 0.875rem; color: #4b5563;">
+                    <span style="font-weight: 600;" id="columnCount">0</span> columnas | 
+                    <span style="font-weight: 600; margin-left: 0.25rem;" id="totalRowsInfo">0</span> filas totales
+                </div>
+            </div>
+        </section>
+
+        <!-- Analyze Section -->
+        <section id="analyzeSection" class="analyze-section hidden">
+            <button id="analyzeBtn" class="btn-analyze">🔍 Analizar Calidad de Datos</button>
+            <button id="resetBtn" class="btn btn-secondary hidden">↻ Cargar otro archivo</button>
+        </section>
+
+        <!-- Report Section -->
+        <section id="reportSection" class="hidden">
+            <!-- Summary -->
+            <div id="summaryCard" class="report-summary">
+                <div class="report-header">
+                    <div>
+                        <h2>📈 Informe de Calidad</h2>
+                        <p class="timestamp" id="reportTimestamp"></p>
+                    </div>
+                    <span id="healthBadge" class="badge"></span>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total de Filas</div>
+                        <div class="stat-value" id="statRows"></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total de Columnas</div>
+                        <div class="stat-value" id="statCols"></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Integridad de Datos</div>
+                        <div class="stat-value" id="statCompleteness"></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Filas Duplicadas</div>
+                        <div class="stat-value" id="statDuplicates"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Issues Grid -->
+            <div class="issues-grid">
+                <!-- Empty Cells -->
+                <div class="card issue-section">
+                    <div class="header">
+                        <h3>⚠️ Celdas Vacías por Columna</h3>
+                    </div>
+                    <div class="content" id="emptycellsContent"></div>
+                </div>
+
+                <!-- Format Issues -->
+                <div class="card issue-section format-issues">
+                    <div class="header">
+                        <h3>🔴 Inconsistencias de Formato</h3>
+                    </div>
+                    <div class="content" id="formatIssuesContent"></div>
+                </div>
+            </div>
+
+            <!-- Summary Statistics -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div style="background: linear-gradient(to right, #f0f4ff, #e0e7ff); padding: 1rem 1.5rem; border-bottom: 1px solid #e5e7eb;">
+                    <h3>📊 Resumen de Hallazgos</h3>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <div class="stats-grid">
+                        <div style="padding: 1rem; background: linear-gradient(to bottom right, #f0f4ff, #e0e7ff); border-radius: 0.5rem; border: 1px solid #bfdbfe;">
+                            <p class="stat-label">Valores Faltantes</p>
+                            <p class="stat-value" id="statMissing" style="color: #2563eb;"></p>
+                            <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;" id="statMissingPercent"></p>
+                        </div>
+                        <div style="padding: 1rem; background: linear-gradient(to bottom right, #fef5e7, #fef9e7); border-radius: 0.5rem; border: 1px solid #fcd34d;">
+                            <p class="stat-label">Problemas Detectados</p>
+                            <p class="stat-value" id="statIssues" style="color: #f59e0b;"></p>
+                            <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;">Requieren revisión</p>
+                        </div>
+                        <div style="padding: 1rem; background: linear-gradient(to bottom right, #f0f4ff, #e0e7ff); border-radius: 0.5rem; border: 1px solid #bfdbfe;">
+                            <p class="stat-label">Estado General</p>
+                            <p class="stat-value" id="statHealth"></p>
+                            <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;" id="statHealthDesc"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="recommendations">
+                <h3>💡 Recomendaciones</h3>
+                <ul id="recommendationsList"></ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

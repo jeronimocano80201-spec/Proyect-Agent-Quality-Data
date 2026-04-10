@@ -1,1 +1,17 @@
-/web
+# Ambientes virtuales
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Ignorar archivos compilados de python y carpetas de cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignorar base de datos local y otros
+*.sqlite3
+.env
